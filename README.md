@@ -17,6 +17,14 @@ npx tsc --noEmit
 npm run build
 ```
 
+## Hosting mit älterer GLIBC
+
+Entwicklung und Produktionsbuild verwenden Webpack (`--webpack`), Tailwind wird über PostCSS verarbeitet. Die Konfiguration liegt in `next.config.mjs`, damit sie ohne TypeScript-Kompilierung geladen werden kann.
+
+Falls die native SWC-Bibliothek auf dem Build-Server mit `GLIBC_2.29 not found` scheitert, kann Next.js automatisch seinen WebAssembly-Compiler herunterladen und verwenden. Turbopack benötigt dagegen native SWC-Bibliotheken. Der Build-Server braucht daher Zugriff auf die npm-Registry und einen beschreibbaren Cache für den ersten Fallback-Download.
+
+Für das Deployment die Abhängigkeiten einschließlich der Build-Werkzeuge mit `npm ci` installieren, mit `npm run build` bauen und mit `npm start` starten. Ein im Hosting-Panel hinterlegter Build-Befehl muss `npm run build` oder `next build --webpack` verwenden. Next.js 16.5 benötigt mindestens Node.js 20.9.
+
 ## Bedienung
 
 Beim Laden fährt die obere Schublade auf ihren Führungsschienen aus dem Regal.
