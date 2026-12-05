@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interaktives 3D-Projektarchiv
 
-## Getting Started
+Eine reduzierte, bildschirmfüllende Three.js-Szene: ein hölzernes Archivregal mit einer ausfahrenden Schublade und sieben einzeln ausziehbaren Papiermappen. Die Startansicht bleibt frei von Navigation und Begleittexten; Projektinhalte öffnen sich in einem großen Overlay.
 
-First, run the development server:
+## Lokal entwickeln
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Bedienung
 
-## Learn More
+Beim Laden fährt die obere Schublade auf ihren Führungsschienen aus dem Regal.
 
-To learn more about Next.js, take a look at the following resources:
+- Mappe anklicken oder antippen: herausziehen; erneut auswählen: Projekt-Popup öffnen.
+- Eine andere Mappe auswählen: vorherige Mappe fährt zurück.
+- Im Archiv: Escape oder Klick auf die freie Fläche setzt die Auswahl zurück.
+- Im Popup: Escape, Schließen-Button oder Klick auf den Hintergrund schließt die Ansicht; die Mappe bleibt ausgefahren.
+- Freie Fläche ziehen: Blickwinkel drehen.
+- Tab und Enter/Leertaste: Mappen per Tastatur auswählen.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Struktur
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/page.tsx`: Einstieg, zeigt ausschließlich das Archiv.
+- `components/ui/popup-site.tsx`: wiederverwendbares, natives Dialog-Overlay mit Fokusführung und Animation.
+- `components/project-preview.tsx`: austauschbarer Beispielinhalt für das Popup.
+- `components/project-archive.tsx`: React-Lebenszyklus und projizierte, barrierefrei bedienbare Mappen-Buttons.
+- `lib/archive/create-scene.ts`: Kamera, Beleuchtung, Raycasting, Animation und Ressourcenfreigabe.
+- `lib/archive/shelf.ts`: Regal, geschlossene untere Schublade und Führungsschienen.
+- `lib/archive/layout.ts`: gemeinsame Abmessungen und Ausfahrstrecke.
+- `lib/archive/models.ts`: Schublade, Metallbeschläge, Mappen und Papier als echte Geometrie.
+- `lib/archive/materials.ts`: lokal erzeugte Holz- und Papiertexturen.
+- `lib/archive/files.ts`: Mappenreihenfolge, Farben und zugängliche Namen.
+- `app/globals.css`: Vollbildbühne und CSS-3D-Ersatz für Geräte ohne WebGL.
 
-## Deploy on Vercel
+Die Szene wird erst im Browser geladen und nur bei Interaktionen oder laufenden Übergängen gerendert. `prefers-reduced-motion` überspringt die Bewegung. Beim Verlassen der Seite werden Geometrien, Materialien, Texturen, Listener und WebGL-Ressourcen freigegeben.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Popup mit eigenen Inhalten
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`PopupSite` erhält `open`, `onOpenChange`, einen zugänglichen `title` und beliebige `children`. Ein optionaler `footer` kann zusätzliche Inhalte aufnehmen. Die Styles sind als CSS-Modul gekapselt.
+
+```tsx
+<PopupSite open={open} onOpenChange={setOpen} title="Mein Projekt">
+  <video controls playsInline src="/projekt.mp4" />
+  <p>Hier können weitere Projektinhalte stehen.</p>
+</PopupSite>
+```
+
+Die Komponente füllt auf Desktop bis zu 1120 px Breite; auf Mobilgeräten bleiben schmale Außenabstände. Längere Inhalte scrollen innerhalb der Ansicht, während die Kopfzeile mit dem Schließen-Button erreichbar bleibt. Die Beispielillustration in `ProjectPreview` kann durch eigene Bilder, Videos oder Komponenten ersetzt werden.
