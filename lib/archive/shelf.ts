@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { block, createDrawer } from "./models";
 import { createWoodMaterial } from "./materials";
-import { archiveLayout as layout } from "./layout";
+import { archiveLayout as layout, runnerLayout } from "./layout";
 
 export function createShelf() {
   const shelf = new THREE.Group();
@@ -64,24 +64,37 @@ export function createDrawerRunners() {
   });
   const insetSteel = steel.clone();
   insetSteel.color.set("#46483e");
-  const depth = layout.shelfFront - layout.shelfBack;
-  for (const x of [-1.54, 1.54]) {
-    // Fixed cabinet rail and two telescoping sections underneath the drawer lip.
-    block(
-      runners,
-      [0.055, 0.15, depth - 0.36],
-      [x, 0.36, -2.75],
-      insetSteel,
-      0.008,
-    );
-    block(runners, [0.045, 0.1, 4.35], [x * 0.985, 0.37, -0.4], steel, 0.008);
-    block(
-      runners,
-      [0.035, 0.065, 4.3],
-      [x * 0.97, 0.38, 1.25],
-      insetSteel,
-      0.006,
-    );
+  const movingSections: { mesh: THREE.Mesh; travel: number }[] = [];
+  for (const side of [-1, 1]) {
+    runnerLayout.stages.forEach((stage, index) => {
+      // The three sections nest at the same Z, with smaller cross-sections inside.
+      const mesh = block(
+        runners,
+        [stage.width, stage.height, runnerLayout.length * stage.lengthRatio],
+        [
+          side * (runnerLayout.sideX - index * runnerLayout.inwardStep),
+          runnerLayout.baseY + index * runnerLayout.heightStep,
+          runnerLayout.centerZ,
+        ],
+        index === 1 ? steel : insetSteel,
+        0.006,
+      );
+      mesh.name = `runner-${index + 1}-${side === -1 ? "left" : "right"}`;
+      if (stage.travelRatio > 0) {
+        movingSections.push({
+          mesh,
+          travel: runnerLayout.travel * stage.travelRatio,
+        });
+      }
+    });
   }
-  return runners;
+  return {
+    group: runners,
+    setOpening(opening: number) {
+      const progress = THREE.MathUtils.clamp(opening, 0, 1);
+      for (const { mesh, travel } of movingSections) {
+        mesh.position.z = runnerLayout.centerZ + travel * progress;
+      }
+    },
+  };
 }

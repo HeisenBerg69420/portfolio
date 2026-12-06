@@ -5,6 +5,7 @@ import { createDrawer, createFolders, disposeScene } from "./models";
 import { createShelf, createDrawerRunners } from "./shelf";
 import { archiveLayout } from "./layout";
 import type { ArchiveCallbacks } from "./files";
+import { createCVSheet } from "./cv-sheet";
 
 export function createArchiveScene(
   host: HTMLElement,
@@ -75,8 +76,10 @@ export function createArchiveScene(
 
   const shelf = createShelf();
   const runners = createDrawerRunners();
-  runners.position.y = archiveLayout.drawerBaseY;
-  scene.add(shelf, runners);
+  runners.group.position.y = archiveLayout.drawerBaseY;
+  scene.add(shelf, runners.group);
+  const cvSheet = createCVSheet();
+  scene.add(cvSheet);
 
   const archive = new THREE.Group();
   archive.position.y = archiveLayout.drawerBaseY;
@@ -126,8 +129,7 @@ export function createArchiveScene(
       archiveLayout.drawerOpenZ,
       opening,
     );
-    // The moving rail sections emerge with the drawer, rather than appearing first.
-    runners.scale.z = 0.1 + 0.9 * opening;
+    runners.setOpening(opening);
     let moving = intro < 1;
     for (let index = 0; index < folders.length; index++) {
       const folder = folders[index];
@@ -154,14 +156,18 @@ export function createArchiveScene(
     controls.update();
     renderer.render(scene, camera);
     callbacks.onProject(
-      folders.map((folder) => {
-        projected.set(
-          folder.userData.tabX - 0.025,
-          1.97 -
-            (selected === folder.userData.index ? 0 : folder.position.y - 0.38),
-          0.045,
-        );
-        folder.localToWorld(projected);
+      [...folders, cvSheet].map((folder) => {
+        if (folder === cvSheet) {
+          projected.copy(cvSheet.position);
+        } else {
+          projected.set(
+            folder.userData.tabX - 0.025,
+            1.97 -
+              (selected === folder.userData.index ? 0 : folder.position.y - 0.38),
+            0.045,
+          );
+          folder.localToWorld(projected);
+        }
         projected.project(camera);
         return {
           x: (projected.x * 0.5 + 0.5) * width,
@@ -197,30 +203,32 @@ export function createArchiveScene(
     );
     raycaster.setFromCamera(pointer, camera);
     const hit = raycaster.intersectObjects(
-      [shelf, drawer, ...folders],
+      [shelf, drawer, ...folders, cvSheet],
       true,
     )[0];
+    if (hit?.object.userData.isCV) return "cv" as const;
     return typeof hit?.object.userData.index === "number"
       ? (hit.object.userData.index as number)
       : null;
   }
 
-  function setHovered(index: number | null) {
-    hovered = index;
+  function setHovered(index: number | "cv" | null) {
+    hovered = typeof index === "number" ? index : null;
     renderer.domElement.style.cursor = index === null ? "grab" : "pointer";
 
     requestRender();
   }
 
-  function setSelected(index: number | null) {
+  function setSelected(index: number | "cv" | null) {
     if (index !== null && intro < 1) return;
-    if (index !== null && selected === index) {
-      callbacks.onOpen(index);
+    if (index === "cv") {
+      callbacks.onOpenCV();
       return;
     }
     selected = index;
     callbacks.onSelect(selected);
     requestRender();
+    if (index !== null) callbacks.onOpen(index);
   }
 
   function pointerDown(event: PointerEvent) {

@@ -1,6 +1,6 @@
 # Interaktives 3D-Projektarchiv
 
-Eine reduzierte, bildschirmfüllende Three.js-Szene: ein hölzernes Archivregal mit einer ausfahrenden Schublade und sieben einzeln ausziehbaren Papiermappen. Die Startansicht bleibt frei von Navigation und Begleittexten; Projektinhalte öffnen sich in einem großen Overlay.
+Eine reduzierte, bildschirmfüllende Three.js-Szene: ein hölzernes Archivregal mit einer ausfahrenden Schublade und sechs einzeln ausziehbaren Papiermappen. Die Startansicht bleibt frei von Navigation und Begleittexten; Projektinhalte öffnen sich in einem großen Overlay.
 
 ## Lokal entwickeln
 
@@ -40,7 +40,8 @@ Beim Laden fährt die obere Schublade auf ihren Führungsschienen aus dem Regal.
 
 - `app/page.tsx`: Einstieg, zeigt ausschließlich das Archiv.
 - `components/ui/popup-site.tsx`: wiederverwendbares, natives Dialog-Overlay mit Fokusführung und Animation.
-- `components/project-preview.tsx`: austauschbarer Beispielinhalt für das Popup.
+- `components/project-preview.tsx`: gemeinsame, reduzierte Inhaltsansicht für die sechs Projektmappen.
+- `lib/archive/project-content.ts`: öffentliche Projekttexte auf Grundlage von `PORTFOLIO_CONTENT.md`.
 - `components/project-archive.tsx`: React-Lebenszyklus und projizierte, barrierefrei bedienbare Mappen-Buttons.
 - `lib/archive/create-scene.ts`: Kamera, Beleuchtung, Raycasting, Animation und Ressourcenfreigabe.
 - `lib/archive/shelf.ts`: Regal, geschlossene untere Schublade und Führungsschienen.
@@ -63,4 +64,10 @@ Die Szene wird erst im Browser geladen und nur bei Interaktionen oder laufenden 
 </PopupSite>
 ```
 
-Die Komponente füllt auf Desktop bis zu 1120 px Breite; auf Mobilgeräten bleiben schmale Außenabstände. Längere Inhalte scrollen innerhalb der Ansicht, während die Kopfzeile mit dem Schließen-Button erreichbar bleibt. Die Beispielillustration in `ProjectPreview` kann durch eigene Bilder, Videos oder Komponenten ersetzt werden.
+Die Komponente füllt auf Desktop bis zu 1120 px Breite; auf Mobilgeräten bleiben schmale Außenabstände. Längere Inhalte scrollen mit Abstand zu den äußeren Rundungen, während die Kopfzeile mit dem Schließen-Button erreichbar bleibt. Beim Öffnen beginnt die Ansicht oben.
+
+Die sechs Mappen zeigen AR-Physics, AR-CAD, Povi-Bot, Computer Vision, HMI und Awards. BWINF und DHDL sind Teil von Awards; dieses Portfolio hat keine eigene Mappe mehr. Die Texte sind auf kurze Projektbeschreibungen reduziert. Projektnamen bilden die Überschriften, ohne Untertitel oder Projekt-Footer.
+
+Die redaktionelle Grundlage liegt in `PORTFOLIO_CONTENT.md`, die öffentlichen Texte und Repository-Links in `lib/archive/project-content.ts`. Awards und TV-Auftritt wurden anhand öffentlich verlinkter Berichte aktualisiert. Vorhandene GitHub-Repositories werden verlinkt; deren Zugriffsrechte bleiben unverändert.
+
+Jede Ansicht enthält einen Bild- und einen Videoplatzhalter; bei HMI ist bereits ein Screenshot eingebunden. Die jeweiligen Bezeichnungen stehen unter `media` in `project-content.ts`; lokale Bilder werden über `media.imageSrc` mit einem Pfad ab dem public-Verzeichnis eingebunden (z. B. `/HmiBild.png`). Lokale Videos werden entsprechend über `media.videoSrc` eingebunden (z. B. `/projects/demo.mp4`). Sie erhalten native Steuerelemente, spielen ohne Autoplay und werden beim Schließen des Pop-ups pausiert. Die Platzhalter sind nicht als abspielbare Videos oder Schaltflächen ausgeführt.

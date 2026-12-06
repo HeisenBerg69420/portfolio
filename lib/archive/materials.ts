@@ -77,10 +77,11 @@ export function createLabelTexture(text: string, numbered = false) {
       ctx.fillStyle = numbered ? "#dfd7bf" : "#e7dfc9";
       ctx.fillRect(0, 0, 512, 192);
       ctx.fillStyle = "#554d40";
-      ctx.font = numbered ? "58px Georgia" : "40px monospace";
+      ctx.font = numbered ? "120px Georgia" : "120px monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(text, 256, 100);
+
     },
     512,
     192,

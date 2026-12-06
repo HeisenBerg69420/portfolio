@@ -64,7 +64,7 @@ export function createDrawer() {
   block(group, [1.19, 0.62, 0.045], [0, 1.04, 2.455], darkMetal, 0.035);
   block(group, [1.04, 0.47, 0.015], [0, 1.04, 2.483], brass, 0.015);
   const label = new THREE.MeshStandardMaterial({
-    map: createLabelTexture("01 — 07", true),
+    map: createLabelTexture(`01 — ${String(archiveFiles.length).padStart(2, "0")}`, true),
     roughness: 0.9,
   });
   block(group, [0.89, 0.32, 0.012], [0, 1.05, 2.495], label, 0.005);
@@ -180,7 +180,8 @@ export function createFolders() {
       eyelet.position.set(x, 0.3, 0.035);
       group.add(eyelet);
     }
-    group.position.set(0, 0.38, 1.7 - index * 0.57);
+    const spacing = 3.42 / Math.max(1, archiveFiles.length - 1);
+    group.position.set(0, 0.38, 1.7 - index * spacing);
     group.rotation.x = -0.065 + index * 0.012;
     group.userData = {
       index,

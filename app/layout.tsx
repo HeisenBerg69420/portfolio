@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Philipp Siedhoff — Ideen werden Realität",
+  title: "Philipp Siedhoff Archieve :)",
   description:
-    "Entwickler, Gründer und Möglichmacher. Entdecke ausgewählte Projekte zwischen Software, Augmented Reality und digitalen Produkten.",
+    "Entwickler, Gründer oder so.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -19,13 +19,17 @@ export function PopupSite({
   footer,
 }: PopupSiteProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const pointerStartedOnBackdrop = useRef(false);
 
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
-    if (open && !element.open) element.showModal();
+    if (open && !element.open) {
+      if (surface.current) surface.current.scrollTop = 0;
+      element.showModal();
+    }
     if (!open && element.open) element.close();
   }, [open]);
 
@@ -38,7 +42,10 @@ export function PopupSite({
         event.preventDefault();
         onOpenChange(false);
       }}
-      onClose={() => onOpenChange(false)}
+      onClose={(event) => {
+        event.currentTarget.querySelectorAll("video").forEach((video) => video.pause());
+        onOpenChange(false);
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape") event.stopPropagation();
       }}
@@ -54,7 +61,7 @@ export function PopupSite({
         pointerStartedOnBackdrop.current = false;
       }}
     >
-      <div className={styles.surface}>
+      <div ref={surface} className={styles.surface}>
         <header className={styles.header}>
           <span className={styles.title} id={titleId}>
             {title}

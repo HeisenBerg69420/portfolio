@@ -1,12 +1,15 @@
 .dialog {
   --popup-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --popup-viewport-gap: 64px;
+  --popup-inset: 12px;
   position: fixed;
   inset: 0;
   width: min(1120px, calc(100% - 64px));
   max-width: none;
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100dvh - var(--popup-viewport-gap));
   margin: auto;
-  padding: 0;
+  padding: var(--popup-inset);
+  overflow: hidden;
   border: 1px solid #ffffffb3;
   border-radius: 30px;
   background: #fbfbfd;
@@ -19,9 +22,6 @@
     -apple-system,
     BlinkMacSystemFont,
     sans-serif;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #00000026 transparent;
   opacity: 0;
   transform: translateY(24px) scale(0.97);
   transition:
@@ -61,7 +61,15 @@
   }
 }
 .surface {
-  min-height: min(720px, calc(100dvh - 66px));
+  /* Keep the scroll track inside the rounded dialog, including on mobile. */
+  max-height: calc(100dvh - var(--popup-viewport-gap) - 2 * var(--popup-inset) - 2px);
+  min-height: min(720px, calc(100dvh - var(--popup-viewport-gap) - 2 * var(--popup-inset) - 2px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #00000026 transparent;
+  border-radius: 18px;
 }
 .header {
   position: sticky;
@@ -70,7 +78,7 @@
   min-height: 76px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 20px;
   padding: 20px 30px;
   background: #fbfbfdeb;
@@ -79,9 +87,13 @@
   border-bottom: 1px solid #1d1d1f0a;
 }
 .title {
-  font-size: 13px;
-  font-weight: 550;
-  letter-spacing: -0.15px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .close {
   display: grid;
@@ -128,12 +140,14 @@
 }
 @media (max-width: 600px) {
   .dialog {
+    --popup-viewport-gap: 32px;
+    --popup-inset: 10px;
     width: calc(100% - 24px);
-    max-height: calc(100dvh - 32px);
     border-radius: 24px;
   }
   .surface {
-    min-height: min(680px, calc(100dvh - 34px));
+    min-height: min(680px, calc(100dvh - var(--popup-viewport-gap) - 2 * var(--popup-inset) - 2px));
+    border-radius: 14px;
   }
   .header {
     min-height: 68px;

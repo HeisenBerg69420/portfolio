@@ -68,10 +68,49 @@ button {
   cursor: pointer;
   visibility: hidden;
 }
+.folder-target:focus {
+  outline: none;
+}
 .folder-target:focus-visible {
-  outline: 2px solid #62533d;
-  outline-offset: 3px;
-  background: #fff4d629;
+  box-shadow: 0 0 0 3px #baa47c80;
+}
+.cv-target {
+  width: clamp(40px, 5vw, 72px);
+  height: clamp(40px, 5vw, 72px);
+}
+.cv-preview {
+  display: grid;
+  gap: 16px;
+}
+.cv-pdf {
+  width: 100%;
+  height: 65dvh;
+  min-height: 320px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9e7e2;
+}
+.cv-preview a {
+  color: #514638;
+  text-underline-offset: 4px;
+}
+.fallback-cv {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  display: grid;
+  gap: 16px;
+  width: 150px;
+  padding: 22px 16px;
+  border: 0;
+  background: #faf7ed;
+  box-shadow: 0 4px 12px #44331e20;
+  transform: translateX(-50%) rotate(-7deg);
+  text-align: left;
+  cursor: pointer;
+}
+.fallback-cv span {
+  font-size: 11px;
 }
 
 /* Small CSS 3D alternative for browsers without WebGL. */
@@ -94,7 +133,7 @@ button {
 }
 .fallback-file {
   position: absolute;
-  bottom: calc(12px + var(--file-index) * 40px);
+  bottom: calc(12px + var(--file-index) * var(--file-spacing));
   left: 0;
   width: 250px;
   height: 180px;
@@ -123,9 +162,11 @@ button {
 .fallback-file.is-selected {
   translate: 0 0 130px;
 }
+.fallback-file:focus {
+  outline: none;
+}
 .fallback-file:focus-visible {
-  outline: 2px solid #514638;
-  outline-offset: 4px;
+  box-shadow: 0 0 0 3px #baa47c80;
 }
 .fallback-front {
   position: absolute;
