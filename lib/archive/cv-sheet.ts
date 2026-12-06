@@ -16,7 +16,7 @@ export function createCVSheet() {
   ctx.fillText("CV", 64, 194);
   ctx.fillStyle = "#aaa88c";
   ctx.fillRect(68, 232, 632, 4);
-  ["PROFIL", "EXPERIENCE", "EDUCATION"].forEach((heading, index) => {
+  ["PROFIL / PROFILE", "ERFAHRUNG / EXPERIENCE", "AUSBILDUNG / EDUCATION"].forEach((heading, index) => {
     const y = 320 + index * 218;
     ctx.fillStyle = "#4f5c4d";
     ctx.font = "bold 25px monospace";
@@ -28,7 +28,7 @@ export function createCVSheet() {
   });
   ctx.fillStyle = "#756b59";
   ctx.font = "20px monospace";
-  ctx.fillText("look up PDF", 68, 1018);
+  ctx.fillText("PDF ÖFFNEN / OPEN PDF", 68, 1018);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

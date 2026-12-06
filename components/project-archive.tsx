@@ -1,10 +1,108 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { archiveFiles } from "@/lib/archive/files";
 import { PopupSite } from "./ui/popup-site";
 import { ProjectPreview } from "./project-preview";
 import type { ArchiveScene } from "@/lib/archive/create-scene";
+import type { Language } from "@/lib/archive/language";
+
+const archiveCopy = {
+  de: {
+    archiveLabel: "Interaktives Projektarchiv",
+    foldersLabel: "Projektmappen",
+    openProject: (label: string) => `${label} – Projekt öffnen`,
+    openCv: "Lebenslauf als PDF öffnen",
+    cvTitle: "Lebenslauf",
+    viewPdf: "PDF ansehen",
+    pdfFrameTitle: "Lebenslauf als PDF",
+    openNewTab: "PDF in neuem Tab öffnen",
+    closeView: "Ansicht schließen",
+    languageLabel: "Sprache auswählen",
+    german: "Deutsch",
+    english: "Englisch",
+  },
+  en: {
+    archiveLabel: "Interactive project archive",
+    foldersLabel: "Project folders",
+    openProject: (label: string) => `Open ${label} project`,
+    openCv: "Open résumé as PDF",
+    cvTitle: "Résumé",
+    viewPdf: "View PDF",
+    pdfFrameTitle: "Résumé as PDF",
+    openNewTab: "Open PDF in a new tab",
+    closeView: "Close view",
+    languageLabel: "Select language",
+    german: "German",
+    english: "English",
+  },
+} as const;
+
+const languageStorageKey = "portfolio-language";
+const languageChangeEvent = "portfolio-language-change";
+let memoryLanguage: Language = "de";
+
+function readLanguage(): Language {
+  try {
+    const savedLanguage = window.localStorage.getItem(languageStorageKey);
+    memoryLanguage = savedLanguage === "en" ? "en" : savedLanguage === "de" ? "de" : memoryLanguage;
+    return memoryLanguage;
+  } catch {
+    return memoryLanguage;
+  }
+}
+
+function subscribeToLanguage(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(languageChangeEvent, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(languageChangeEvent, onStoreChange);
+  };
+}
+
+function LanguageSwitcher({
+  language,
+  label,
+  germanLabel,
+  englishLabel,
+  onChange,
+  inDialog = false,
+}: {
+  language: Language;
+  label: string;
+  germanLabel: string;
+  englishLabel: string;
+  onChange: (language: Language) => void;
+  inDialog?: boolean;
+}) {
+  return (
+    <div
+      className={`language-switcher${inDialog ? " is-dialog" : ""}`}
+      role="group"
+      aria-label={label}
+    >
+      <button
+        type="button"
+        className={`language-button${language === "de" ? " is-active" : ""}`}
+        aria-pressed={language === "de"}
+        title={germanLabel}
+        onClick={() => onChange("de")}
+      >
+        DE
+      </button>
+      <button
+        type="button"
+        className={`language-button${language === "en" ? " is-active" : ""}`}
+        aria-pressed={language === "en"}
+        title={englishLabel}
+        onClick={() => onChange("en")}
+      >
+        EN
+      </button>
+    </div>
+  );
+}
 
 export function ProjectArchive() {
   const host = useRef<HTMLDivElement>(null);
@@ -15,6 +113,19 @@ export function ProjectArchive() {
   const [previewIndex, setPreviewIndex] = useState(0);
   const [previewCV, setPreviewCV] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+  const language = useSyncExternalStore<Language>(subscribeToLanguage, readLanguage, () => "de");
+  const copy = archiveCopy[language];
+
+  function changeLanguage(nextLanguage: Language) {
+    memoryLanguage = nextLanguage;
+    document.documentElement.lang = nextLanguage;
+    try {
+      window.localStorage.setItem(languageStorageKey, nextLanguage);
+    } catch {
+      // The switch still works for the current page if storage is unavailable.
+    }
+    window.dispatchEvent(new Event(languageChangeEvent));
+  }
 
   function onPopupChange(open: boolean) {
     setPopupOpen(open);
@@ -24,6 +135,10 @@ export function ProjectArchive() {
       setSelected(null);
     }
   }
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     let cancelled = false;
@@ -83,8 +198,17 @@ export function ProjectArchive() {
   }, [popupOpen]);
 
   return (
-    <main className="archive-stage" aria-label="Interaktives Projektarchiv">
+    <main className="archive-stage" aria-label={copy.archiveLabel}>
       <div className="scene-canvas" ref={host} />
+      {!popupOpen && (
+        <LanguageSwitcher
+          language={language}
+          label={copy.languageLabel}
+          germanLabel={copy.german}
+          englishLabel={copy.english}
+          onChange={changeLanguage}
+        />
+      )}
       {unavailable ? (
         <div className="fallback-scene">
           <div className="fallback-drawer">
@@ -99,7 +223,7 @@ export function ProjectArchive() {
                     "--paper": file.color,
                   } as React.CSSProperties
                 }
-                aria-label={`${file.label} – Projekt öffnen`}
+                aria-label={copy.openProject(file.label)}
                 aria-pressed={selected === index}
                 onClick={() => {
                   setSelected(index);
@@ -124,15 +248,15 @@ export function ProjectArchive() {
             }}
           >
             <span>CV / PORTFOLIO</span>
-            <strong>Lebenslauf</strong>
-            <span>PDF ansehen</span>
+            <strong>{copy.cvTitle}</strong>
+            <span>{copy.viewPdf}</span>
           </button>
         </div>
       ) : (
         <div
           className="folder-controls"
           role="group"
-          aria-label="Projektmappen"
+          aria-label={copy.foldersLabel}
         >
           {archiveFiles.map((file, index) => (
             <button
@@ -141,7 +265,7 @@ export function ProjectArchive() {
                 buttons.current[index] = element;
               }}
               className="folder-target"
-              aria-label={`${file.label} – Projekt öffnen`}
+              aria-label={copy.openProject(file.label)}
               aria-pressed={selected === index}
               onClick={() => scene.current?.select(index)}
               onPointerEnter={() => scene.current?.hover(index)}
@@ -155,7 +279,7 @@ export function ProjectArchive() {
               buttons.current[archiveFiles.length] = element;
             }}
             className="folder-target cv-target"
-            aria-label="Lebenslauf als PDF öffnen"
+            aria-label={copy.openCv}
             onClick={() => scene.current?.select("cv")}
           />
         </div>
@@ -163,21 +287,32 @@ export function ProjectArchive() {
       <PopupSite
         open={popupOpen}
         onOpenChange={onPopupChange}
-        title={previewCV ? "Lebenslauf" : archiveFiles[previewIndex].label}
+        title={previewCV ? copy.cvTitle : archiveFiles[previewIndex].label}
+        closeLabel={copy.closeView}
+        headerActions={(
+          <LanguageSwitcher
+            language={language}
+            label={copy.languageLabel}
+            germanLabel={copy.german}
+            englishLabel={copy.english}
+            onChange={changeLanguage}
+            inDialog
+          />
+        )}
       >
         {previewCV ? (
           <div className="cv-preview">
             <iframe
               src="/cv.pdf#view=FitH"
-              title="Lebenslauf - PDF-Platzhalter"
+              title={copy.pdfFrameTitle}
               className="cv-pdf"
             />
             <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
-              PDF in neuem Tab öffnen
+              {copy.openNewTab}
             </a>
           </div>
         ) : (
-          <ProjectPreview index={previewIndex} />
+          <ProjectPreview index={previewIndex} language={language} />
         )}
       </PopupSite>
     </main>

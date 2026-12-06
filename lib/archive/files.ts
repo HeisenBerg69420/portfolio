@@ -4,6 +4,7 @@ export const archiveFiles = [
   { id: "povi", label: "Povi-Bot", color: "#d5c6ac" },
   { id: "vision", label: "Computer Vision", color: "#cbc5b7" },
   { id: "hmi", label: "HMI", color: "#bac2b1" },
+  { id: "backend", label: "Company API", color: "#b8bdc6" },
   { id: "awards", label: "Awards", color: "#c2b79a" },
 ] as const;
 

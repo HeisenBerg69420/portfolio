@@ -54,12 +54,6 @@ Viele physikalische Zusammenhänge lassen sich leichter verstehen, wenn man sie 
 
 AR-Physics verbindet räumlich platzierbare Experimente mit Aufgaben zur Wissensüberprüfung. Lernende können einen Versuchsaufbau aus verschiedenen Blickwinkeln betrachten, Einstellungen verändern und die Auswirkungen direkt nachvollziehen. In den Projektunterlagen wird unter anderem das Fadenstrahlrohr als Demonstration beschrieben: Spannung und Magnetfeld lassen sich verändern, um das Verhalten des Elektronenstrahls zu untersuchen.
 
-### Mein Beitrag
-
-Ich entwickelte die AR-Experimente und die zugrunde liegenden physikalischen Simulationen in Unity. Dabei lag mein Schwerpunkt darauf, physikalische Zusammenhänge in eine interaktive Darstellung zu übersetzen. Zusätzlich kümmerte ich mich um Marketing und unsere Social-Media-Präsenz.
-
-Entstanden ist das Produkt gemeinsam mit Felix Lachtrup und Jost Reelsen. Die damalige Rollenverteilung nennt Jost für Frontend, User Experience und Schulkontakte sowie Felix für Backend, Datenverwaltung und Finanzen. Das Gesamtprodukt ist eine Teamleistung.
-
 ### Was daraus entstanden ist
 
 Eine im App Store veröffentlichte Anwendung mit ersten Nutzern, Erprobungen an Schulen und Erfolgen bei Gründungswettbewerben. Die Unterlagen nennen September 2023 als ersten App-Store-Release. Für die spätere Produktentwicklung sind weitere Kennzahlen vorhanden; ihre zeitliche Einordnung steht in der Faktentabelle.
@@ -554,7 +548,7 @@ Die ergänzende Web-Recherche ersetzt insbesondere die ältere Einordnung von DH
 
 - **STARTUP TEENS, 1. Juli 2024:** AR-Physics gewann die Kategorie Education. Die Kategoriegewinner erhielten jeweils 10.000 Euro. [Offizieller Ergebnisbericht](https://www.startupteens.de/news/das-sind-die-challenge-gewinnerinnen-2024/).
 - **Westfalen-Challenge, 11. April 2024:** erster Platz für AR-Physics beim Finale im Deutschen Fußballmuseum, Dortmund. Die insgesamt 10.000 Euro für die Plätze eins bis drei werden weiterhin nicht als Teamgewinn ausgegeben. [Ergebnisbericht der Stiftung Westfalen-Initiative](https://www.swi.nrw/2024/04/11/westfalen-challenge-2024-abgeschlossen-das-siegerteam-steht-fest/).
-- **Die Höhle der Löwen, 2. März 2026:** Der TV-Pitch mit Philipp Siedhoff, Felix Lachtrup und Jost Reelsen ist öffentlich dokumentiert. [garage33 / TECUP, 26. Februar 2026](https://www.tecup.de/blog/2026/02/26/tv-auftritt-fuer-ar-physics/) nennt das Team und den Ausstrahlungstermin; [der RTL-Beitrag vom 2. März 2026](https://www.rtl.de/video/physik-experimente-revolutioniert-ar-physics-den-unterricht-69a19f71f025fbb66f0b9f82.html?source=voxde) dokumentiert den Pitch ebenfalls. Im öffentlichen Portfolio wird kein Investment behauptet.
+- **Die Höhle der Löwen, 2. März 2026:** Der TV-Pitch mit Philipp Siedhoff, Felix Lachtrup und Jost Reelsen ist öffentlich dokumentiert. [garage33 / TECUP, 26. Februar 2026](https://www.tecup.de/blog/2026/02/26/tv-auftritt-fuer-ar-physics/) nennt das Team und den Ausstrahlungstermin; [der RTL-Beitrag vom 2. März 2026](https://www.rtl.de/video/physik-experimente-revolutioniert-ar-physics-den-unterricht-69a19f71f025fbb66f0b9f82.html?source=voxde) dokumentiert den Pitch ebenfalls. Nach Angabe des Inhabers erhielt das Team ein Angebot über 225.000 Euro und lehnte es ab; ein abgeschlossener Deal wird nicht behauptet.
 
 Repository-Links werden auf ausdrücklichen Wunsch des Inhabers eingebunden. Die Links sind keine Aussage zur öffentlichen Sichtbarkeit der Repositories und verändern keine Freigaben.
 
@@ -571,6 +565,29 @@ Das [LinkedIn-Profil von Philipp Siedhoff](https://www.linkedin.com/in/philipp-s
 
 Die neue Mappe beschreibt eine industrielle Bedienoberfläche für Schweißanlagen. Grundlage ist die lokal vorhandene PDF „Softwareoberfläche HMI“, RWS Version 1.0, Stand 5. August 2025, insbesondere die Hauptansicht, Status- und Ergebnisdarstellung sowie die Programmverwaltung. Diese Seiten wurden zusätzlich visuell geprüft.
 
-Die kurze öffentliche Beschreibung umfasst das Bedienkonzept für Programme und Schweißpunkte, rollenabhängige Einstellungen und die Visualisierung von Soll-/Istwerten und Toleranzbereichen. Ein individueller Verantwortungsbereich, ein konkretes Frontend-Framework oder ein produktiver Einsatz werden daraus nicht abgeleitet. Ein eindeutig zugeordnetes HMI-Repository wurde nicht gefunden; daher wird kein Repository-Link ergänzt. Bild- und Videoplatzhalter entsprechen den anderen Projektansichten.
+Die kurze öffentliche Beschreibung umfasst das Bedienkonzept für Programme und Schweißpunkte, rollenabhängige Einstellungen und die Visualisierung von Soll-/Istwerten und Toleranzbereichen. Nach Angabe des Inhabers wird die HMI seit August 2025 von zwei Personen entwickelt, läuft produktiv auf mehreren Schweißmaschinen und wird aktiv weiterentwickelt. Ein individueller Verantwortungsbereich oder ein konkretes Frontend-Framework wird daraus nicht abgeleitet. Ein eindeutig zugeordnetes HMI-Repository wurde nicht gefunden; daher wird kein Repository-Link ergänzt. Bild- und Videoplatzhalter entsprechen den anderen Projektansichten.
 
 Das vom Inhaber im Projekt abgelegte Bild `public/HmiBild.png` zeigt die HMI-Betriebsansicht und wird in der Projektmappe angezeigt. Der Videoplatzhalter bleibt bestehen.
+
+## Ergänzung BackendCompany API · 6. Dezember 2026
+
+Die Website umfasst nun zusätzlich die Mappe **Company API**. Grundlage ist das lokale Repository `Backend-Company-API` mit dem Remote `AR-Physics-UG/Backend-Company-API`, insbesondere das README, die Controller, Services, Tests und die projektspezifische Endpunktdokumentation.
+
+Die ASP.NET-Core-Web-API auf .NET 10 bildet Firmen, lokale Benutzerprojektionen, Projekte, Updates, Chats, Nachrichten, Dokumente und Kontaktanfragen ab. Zitadel bleibt die Quelle für Anmeldung, Organisationen, Rollen und Berechtigungen; PostgreSQL speichert das fachliche Datenmodell. Mandantenregeln begrenzen Kunden auf ihre zugewiesenen Projekte und deren Inhalte, während Administratoren mandantenübergreifend arbeiten können.
+
+OpenAPI und Scalar dokumentieren die versionierten REST-Endpunkte. Docker Compose verbindet API und PostgreSQL; für den Serverbetrieb ist Traefik mit TLS vorgesehen. Projektbenachrichtigungen laufen über die Hostinger Mail API und verwenden einen persistenten Cooldown. Integrationstests decken unter anderem Status, Datenbankzugriff, OpenAPI, Berechtigungen, Mandantenzugriffe, Benutzerselbstverwaltung, Kontaktanfragen und Benachrichtigungen ab.
+
+Das Bild `public/BackendAPI.png` zeigt die Scalar-Dokumentation mit API-Version, OAuth-Anmeldung und ausgewählten Chat-Endpunkten und wird in der Projektmappe angezeigt. Für einen späteren Projekt- beziehungsweise Nachrichtenworkflow bleibt ein Videoplatzhalter bestehen. Der Repository-Link wird eingebunden; seine Sichtbarkeit wird dadurch nicht verändert.
+
+## Ergänzung Projektzeiträume und Status · 6. Dezember 2026
+
+Nach Angaben des Inhabers werden in den Projektmappen folgende kompakte Fakten ausgewiesen:
+
+- **AR-Physics:** 2023 bis 2026, fünf Personen, produktiv im App Store mit Firebase-Backend.
+- **AR-CAD:** März bis August 2026, zwei Personen, produktiv auf dem Kunden-VPS.
+- **Povi-Bot:** Juni bis Juli 2026, eine Person, Release v0.1.0; Projekt derzeit inaktiv.
+- **Computer Vision:** seit November 2026, Programm in aktiver Weiterentwicklung.
+- **HMI:** seit August 2025, zwei Personen, produktiv auf mehreren Schweißmaschinen und in aktiver Weiterentwicklung.
+- **Company API:** seit August 2026, eine Person, aktiv auf einem eigenen VPS.
+
+Die Fakten werden in der öffentlichen Ansicht als einfache Textzeile mit Punkten als Trenner dargestellt. Die AR-Physics-Mappe konzentriert sich auf die produktive App, ihren Aufbau aus AR-Darstellung, physikalischer Simulation und Lernfunktionen sowie das Firebase-Backend. Die Produktwebsite und ihr Web-Tech-Stack werden dort nicht mehr separat vorgestellt.

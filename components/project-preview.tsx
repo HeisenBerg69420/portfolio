@@ -1,16 +1,41 @@
 import Image from "next/image";
 import { archiveFiles } from "@/lib/archive/files";
-import { projectContent } from "@/lib/archive/project-content";
+import { projectContentDe } from "@/lib/archive/project-content";
+import { projectContentEn } from "@/lib/archive/project-content.en";
+import type { Language } from "@/lib/archive/language";
 import styles from "./project-preview.module.css";
 
-export function ProjectPreview({ index }: { index: number }) {
+export function ProjectPreview({ index, language }: { index: number; language: Language }) {
   const file = archiveFiles[index];
-  const project = projectContent[file.id];
+  const project = language === "de" ? projectContentDe[file.id] : projectContentEn[file.id];
+  const copy = language === "de"
+    ? {
+        facts: "Projektfakten",
+        enlarge: "vergrößern",
+        imagePlaceholder: "Bildplatzhalter",
+        videoPlaceholder: "Videoplatzhalter",
+      }
+    : {
+        facts: "Project facts",
+        enlarge: "enlarge",
+        imagePlaceholder: "Image placeholder",
+        videoPlaceholder: "Video placeholder",
+      };
 
   return (
     <article className={styles.preview}>
       <h1 className={styles.title}>{file.label}</h1>
       {project.summary && <p className={styles.summary}>{project.summary}</p>}
+      {project.facts && (
+        <p className={styles.facts} aria-label={copy.facts}>
+          {project.facts.map((fact, index) => (
+            <span className={styles.fact} key={fact.label}>
+              {index > 0 && <span className={styles.factSeparator} aria-hidden="true"> · </span>}
+              <strong>{fact.label}:</strong> {fact.value}
+            </span>
+          ))}
+        </p>
+      )}
       {project.repositories && (
         <div className={styles.links}>
           {project.repositories.map((repo) => (
@@ -21,46 +46,68 @@ export function ProjectPreview({ index }: { index: number }) {
         </div>
       )}
       <div className={styles.media}>
-        {project.media.imageSrc ? (
-          <a className={styles.projectImage} href={project.media.imageSrc} target="_blank" rel="noopener noreferrer" aria-label={`${project.media.image} vergrößern`}>
-            <Image src={project.media.imageSrc} alt={project.media.image} fill sizes="(max-width: 600px) calc(100vw - 90px), 372px" style={{ objectFit: "contain" }} />
-          </a>
-        ) : (
-          <div className={styles.placeholder} role="img" aria-label={`Bildplatzhalter: ${project.media.image}`}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="3" />
-              <circle cx="8" cy="9" r="1.5" />
-              <path d="m4 18 5-5 3 3 4-5 5 6" />
-            </svg>
-            <span>{project.media.image}</span>
-          </div>
-        )}
-        {project.media.videoSrc ? (
-          <video
-            key={project.media.videoSrc}
-            className={styles.projectVideo}
-            src={project.media.videoSrc}
-            aria-label={project.media.video}
-            controls
-            playsInline
-            preload="metadata"
-          />
-        ) : project.media.imageSrc2 ? (
+        {project.media.map((media) => {
+          if (media.kind === "image") {
+            return (
+              <a
+                className={styles.projectImage}
+                href={media.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${media.alt} – ${copy.enlarge}`}
+                key={media.src}
+              >
+                <Image
+                  src={media.src}
+                  alt={media.alt}
+                  fill
+                  sizes="(max-width: 600px) calc(100vw - 90px), 372px"
+                  style={{ objectFit: "contain" }}
+                />
+              </a>
+            );
+          }
 
-            <a className={styles.projectImage} href={project.media.imageSrc} target="_blank" rel="noopener noreferrer" aria-label={`${project.media.image} vergrößern`}>
-                <Image src={project.media.imageSrc2} alt={project.media.image} fill sizes="(max-width: 600px) calc(100vw - 90px), 372px" style={{ objectFit: "contain" }} />
-            </a>
+          if (media.kind === "video") {
+            return (
+              <video
+                key={media.src}
+                className={styles.projectVideo}
+                src={media.src}
+                aria-label={media.label}
+                controls
+                playsInline
+                preload="metadata"
+              />
+            );
+          }
 
-        ): (
-            <div className={styles.placeholder} role="img" aria-label={`Videoplatzhalter: ${project.media.video}`}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"
-                     aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="m10 8 6 4-6 4V8Z" strokeLinejoin="round"/>
+          const isImage = media.mediaKind === "image";
+
+          return (
+            <div
+              className={styles.placeholder}
+              role="img"
+              aria-label={`${isImage ? copy.imagePlaceholder : copy.videoPlaceholder}: ${media.label}`}
+              key={`${media.mediaKind}-${media.label}`}
+            >
+              {isImage ? (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <circle cx="8" cy="9" r="1.5" />
+                  <path d="m4 18 5-5 3 3 4-5 5 6" />
                 </svg>
-                <span>{project.media.video}</span>
+              ) : (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"
+                  aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m10 8 6 4-6 4V8Z" strokeLinejoin="round" />
+                </svg>
+              )}
+              <span>{media.label}</span>
             </div>
-        )}
+          );
+        })}
       </div>
       <div className={styles.sections}>
         {project.sections.map((section) => (

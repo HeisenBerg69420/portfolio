@@ -9,6 +9,8 @@ export type PopupSiteProps = {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  closeLabel: string;
+  headerActions?: ReactNode;
 };
 
 export function PopupSite({
@@ -17,6 +19,8 @@ export function PopupSite({
   title,
   children,
   footer,
+  closeLabel,
+  headerActions,
 }: PopupSiteProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const surface = useRef<HTMLDivElement>(null);
@@ -66,11 +70,12 @@ export function PopupSite({
           <span className={styles.title} id={titleId}>
             {title}
           </span>
+          {headerActions}
           <button
             type="button"
             className={styles.close}
             onClick={() => onOpenChange(false)}
-            aria-label="Ansicht schließen"
+            aria-label={closeLabel}
           >
             <svg
               width="14"
