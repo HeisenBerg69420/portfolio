@@ -37,6 +37,9 @@ export const projectContentEn: Record<ArchiveFileId, ProjectContent> = {
         alt: "AR-Physics application displaying a virtual solar system in a room",
       },
     ],
+      repositories: [
+          { label: "Website AR-Physics", href: "https://arphysics.de" },
+      ],
   },
   cad: {
     summary:

@@ -88,7 +88,7 @@ export function ProjectPreview({ index, language }: { index: number; language: L
             <div
               className={styles.placeholder}
               role="img"
-              aria-label={`${isImage ? copy.imagePlaceholder : copy.videoPlaceholder}: ${media.label}`}
+              aria-label={``}
               key={`${media.mediaKind}-${media.label}`}
             >
               {isImage ? (
