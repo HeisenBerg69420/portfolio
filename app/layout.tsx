@@ -16,6 +16,12 @@ export const metadata: Metadata = {
   title: "Philipp Siedhoff · Portfolio",
   description:
     "Software projects in augmented reality, 3D, machine learning and backend systems.",
+  robots: {
+    index: false,
+    follow: false,
+    noarchive: true,
+    noimageindex: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
